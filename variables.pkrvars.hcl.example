@@ -1,0 +1,99 @@
+# Packer Variables Example
+# Copy this file to variables.pkrvars.hcl and fill in your values
+# NEVER commit variables.pkrvars.hcl to git (it's in .gitignore)
+
+# ==============================================================================
+# REQUIRED: Proxmox API Connection
+# ==============================================================================
+
+# Proxmox API URL (must include /api2/json)
+proxmox_url = "https://proxmox.example.com:8006/api2/json"
+
+# Proxmox node name (as shown in Proxmox UI)
+proxmox_node = "pve"
+
+# API username format: user@realm!token-name
+proxmox_username = "packer@pve!packer-token"
+
+# API token secret (UUID format)
+proxmox_token_secret = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+
+# ==============================================================================
+# OPTIONAL: Proxmox Connection Settings
+# ==============================================================================
+
+# Skip TLS verification (for self-signed certificates)
+# Default: false (verify certificates)
+# proxmox_skip_tls_verify = true
+
+# ==============================================================================
+# OPTIONAL: Storage Configuration
+# ==============================================================================
+
+# Storage pool for VM disks and EFI
+# Default: "local-lvm"
+# storage_pool = "local-lvm"
+
+# Storage for ISO files (must support 'iso' content type)
+# Default: "local"
+# iso_storage = "local"
+
+# ==============================================================================
+# OPTIONAL: Network Configuration
+# ==============================================================================
+
+# Network bridge for VM
+# Default: "vmbr0"
+# network_bridge = "vmbr0"
+
+# ==============================================================================
+# OPTIONAL: Template VM IDs
+# ==============================================================================
+
+# Starting VM ID for templates
+# Debian templates: start + 11, start + 12, start + 13
+# Ubuntu templates: start + 2004, start + 2204, start + 2404
+# Default: 10000
+# template_vm_id_start = 10000
+
+# ==============================================================================
+# OPTIONAL: VM Hardware Defaults
+# ==============================================================================
+
+# CPU cores (1-128)
+# Default: 2
+# vm_cores = 2
+
+# Memory in MB (512-65536)
+# Default: 2048
+# vm_memory = 2048
+
+# Disk size in GB (8-2048)
+# Default: 25
+# vm_disk_size = 25
+
+# Description shown in Proxmox
+# Default: "Packer-built template"
+# vm_description = "Packer-built template"
+
+# ==============================================================================
+# OPTIONAL: SSH Provisioning
+# ==============================================================================
+
+# SSH credentials for Packer provisioning
+# These are used during build only, removed in cleanup
+# Default: "packer" / "packer"
+# ssh_username = "packer"
+# ssh_password = "packer"
+
+# SSH connection timeout
+# Default: "45m"
+# ssh_timeout = "45m"
+
+# ==============================================================================
+# OPTIONAL: Build Metadata
+# ==============================================================================
+
+# Version tag for builds (semver format)
+# Default: "1.0.0"
+# build_version = "1.0.0"

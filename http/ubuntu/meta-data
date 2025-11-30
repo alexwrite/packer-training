@@ -1,0 +1,4 @@
+# Ubuntu autoinstall meta-data
+# This file must exist for autoinstall to work
+instance-id: ubuntu-template
+local-hostname: ubuntu-template

@@ -1,0 +1,20 @@
+# Packer-specific ignores
+
+# Credentials file (NEVER commit)
+variables.pkrvars.hcl
+*.auto.pkrvars.hcl
+
+# Packer cache and output
+packer_cache/
+output-*/
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Lock files (optional, some prefer to commit these)
+.packer.d/
+
+# OS-specific
+.DS_Store
+Thumbs.db
